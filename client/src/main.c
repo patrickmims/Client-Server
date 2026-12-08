@@ -27,7 +27,8 @@ int main(int argc, char **argv)
     char buffer[BUFFER_SIZE];
     int fd;
     ssize_t data; // ssize_t, signed-size type. Difference: negavative integers.
-    struct sockaddr_in6 addr;
+                  // struct sockaddr_in6 addr;
+    struct sockaddr_un addr;
 
     /* Stream Sockets (SOCK_STREAM) provide a reliable, bidirectional, byte-stream
      * communication channel.
@@ -39,7 +40,7 @@ int main(int argc, char **argv)
      * protocol is always set to 0
      * */
 
-    if(fd = socket(AF_INET6, SOCK_STREAM, PROTOCOL) == -1)
+    if(fd = socket(AF_UNIX, SOCK_STREAM, PROTOCOL) == -1)
     {
         exit(EXIT_FAILURE);
     }
@@ -49,11 +50,7 @@ int main(int argc, char **argv)
      * */
     memset(&addr, 0, sizeof(struct sockaddr_in6));
 
-    addr.sin6_family = AF_INET6;
-    addr.sin6_port = htons(PORT);
-
-    // strncpy(addr.sun_path, SV_SOCK_PATH, sizeof(addr.sun_path) -1);
-    // strncpy(addr.s6_addr, SV_SOCK_PATH, sizeof(addr.s6_addr) -1);
+    strncpy(addr.sun_path, SV_SOCK_PATH, sizeof(addr.sun_path) -1);
 
     if(connect(fd, (struct sockaddr *) &addr, sizeof(struct sockaddr_in6)) == 1)
     {
